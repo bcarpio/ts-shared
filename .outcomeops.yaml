@@ -1,0 +1,14 @@
+version: "1.0"
+code_generation:
+  backend: "typescript"
+  source_roots: ["src"]
+project_context: |
+  ts-shared is the PRODUCER repo in the TypeScript cross-repo symbol-resolution
+  test pair (consumer = ts-consumer). src/mathx exports add/multiply; ts-consumer
+  imports "ts-shared/mathx" and calls them across the repo boundary (ADR-056 §7:
+  TS binds a package import by matching the specifier's last segment to the
+  producer module's basename).
+ingestion:
+  symbol_graph:
+    enabled: true
+    languages: ["typescript"]
