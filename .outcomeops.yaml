@@ -2,6 +2,9 @@ version: "1.0"
 code_generation:
   backend: "typescript"
   source_roots: ["src"]
+  # TS backend keys source discovery off handler_directories;
+  # set it so a plain library src/ is discovered (empty default finds nothing).
+  handler_directories: ["src"]
 project_context: |
   ts-shared is the PRODUCER repo in the TypeScript cross-repo symbol-resolution
   test pair (consumer = ts-consumer). src/mathx exports add/multiply; ts-consumer
