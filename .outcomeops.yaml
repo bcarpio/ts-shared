@@ -1,4 +1,3 @@
-# config-contract touch 2026-11-10: verify .outcomeops.yaml change forces a full regen
 version: "1.0"
 code_generation:
   backend: "typescript"
